@@ -75,7 +75,8 @@ fn write_soft_key(path: &std::path::Path) -> io::Result<()> {
 }
 
 fn noise(index: i32) -> f64 {
-    let mut value = index as i64 as u64 + 0x50F7;
+    // the cast produces a large u64 resulting in panic, fix
+    let mut value = (index as u64).wrapping_add(0x50F7);
     value = (value ^ (value >> 30)).wrapping_mul(0xBF58476D1CE4E5B9);
     value = (value ^ (value >> 27)).wrapping_mul(0x94D049BB133111EB);
     value ^= value >> 31;
